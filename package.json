@@ -1,0 +1,59 @@
+{
+  "name": "@lachieh/alchemy-coolify",
+  "version": "0.1.0",
+  "description": "Coolify resources for Alchemy v2 with persistent storage and explicit deployments.",
+  "keywords": [
+    "alchemy",
+    "coolify",
+    "effect",
+    "infrastructure-as-code",
+    "self-hosted"
+  ],
+  "homepage": "https://github.com/lachieh/alchemy-coolify#readme",
+  "bugs": "https://github.com/lachieh/alchemy-coolify/issues",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lachieh/alchemy-coolify.git"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run test && npm run build && oxfmt --check ."
+  },
+  "dependencies": {
+    "@distilled.cloud/coolify": "1.0.0-rc.24"
+  },
+  "devDependencies": {
+    "@alchemy.run/github": "2.0.0-beta.88",
+    "@alchemy.run/test": "2.0.0-beta.88",
+    "@effect/platform-node": "4.2.1",
+    "@effect/vitest": "4.2.1",
+    "@types/node": "^24.0.0",
+    "alchemy": "2.0.0-beta.88",
+    "effect": "4.2.1",
+    "oxfmt": "0.83.0",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "alchemy": "2.0.0-beta.88",
+    "effect": "~4.2.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
