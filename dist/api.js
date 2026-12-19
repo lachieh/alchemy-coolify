@@ -28,7 +28,7 @@ export function missing(effect) {
 export const requireId = (id, resource) => id && /^[a-z0-9_-]+$/i.test(id)
     ? Effect.succeed(id)
     : Effect.fail(invalid(`Invalid or missing ${resource} UUID`));
-export const marker = (instanceId) => `Managed by Alchemy [${instanceId}]`;
+export const marker = (instanceId) => `Managed by Alchemy (${instanceId})`;
 export function unique(records, resource) {
     return records.length > 1
         ? Effect.fail(invalid(`Ambiguous ${resource}. Use a unique name.`))

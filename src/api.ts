@@ -62,7 +62,7 @@ export const requireId = (id: string | undefined, resource: string) =>
     ? Effect.succeed(id)
     : Effect.fail(invalid(`Invalid or missing ${resource} UUID`));
 
-export const marker = (instanceId: string) => `Managed by Alchemy [${instanceId}]`;
+export const marker = (instanceId: string) => `Managed by Alchemy (${instanceId})`;
 
 export function unique<A>(records: readonly A[], resource: string) {
   return records.length > 1

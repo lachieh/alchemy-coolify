@@ -25,6 +25,8 @@ export class Instance {
       data
         ? Response.json(data, { status })
         : Response.json({ message: 'Not found' }, { status: 404 });
+    if (typeof fields.description === 'string' && !/^[A-Za-z0-9 _().-]+$/.test(fields.description))
+      return Response.json({ message: 'Invalid resource description' }, { status: 422 });
     switch (path) {
       case 'GET /projects':
         return ok(this.project ? [this.project] : []);
